@@ -321,8 +321,8 @@ async function excel() {
   const b = filter.rb && ix.branch.get(filter.rb), F = { name: 'Verdana', size: 10 };
   [db.settings.firm, db.settings.engagement + ' - ' + db.settings.period, name + (b ? ' - ' + b.name : '') + ' - as on ' + day(today())].forEach((t, i) => { ws.getCell(i + 1, 1).value = t; ws.getCell(i + 1, 1).font = { ...F, bold: true, size: i ? 10 : 13 }; });
   const wide = { 'Audit procedure': 60, Observation: 60, Observations: 60, Discussion: 60, Detail: 60, Area: 30, Branch: 28, Documents: 30, 'Work status': 20, Reference: 24, Action: 26 };
-  const line = { style: 'thin', color: { argb: 'FFD9CBD5' } }, border = { top: line, bottom: line, left: line, right: line };
-  h.forEach((x, i) => { const c = ws.getCell(5, i + 1), t = x.replace(/^#/, ''); c.value = t; c.font = { ...F, bold: true, color: { argb: 'FF2B2230' } }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF1E2ED' } }; c.alignment = { wrapText: true, vertical: 'middle' }; c.border = border; ws.getColumn(i + 1).width = wide[t] || 16; });
+  const line = { style: 'thin', color: { argb: 'FFC9D0D7' } }, border = { top: line, bottom: line, left: line, right: line };
+  h.forEach((x, i) => { const c = ws.getCell(5, i + 1), t = x.replace(/^#/, ''); c.value = t; c.font = { ...F, bold: true, color: { argb: 'FF20262D' } }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE3E8ED' } }; c.alignment = { wrapText: true, vertical: 'middle' }; c.border = border; ws.getColumn(i + 1).width = wide[t] || 16; });
   d.forEach((x, n) => x.forEach((v, i) => { const c = ws.getCell(n + 6, i + 1); c.value = typeof v === 'number' ? v : String(v).slice(0, 32000); c.font = F; c.alignment = { wrapText: true, vertical: 'top' }; c.border = border; }));
   if (d.length) ws.autoFilter = { from: { row: 5, column: 1 }, to: { row: 5 + d.length, column: h.length } };
   ws.pageSetup = { orientation: 'landscape', paperSize: 9, fitToPage: true, fitToWidth: 1, fitToHeight: 0 };

@@ -1,5 +1,5 @@
 // Lets the app be installed and open quickly. It keeps only the screens, never any audit data.
-const CACHE = 'awm-2';
+const CACHE = 'awm-3';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'config.js', 'manifest.webmanifest', 'images/icon-192.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('awm-') && x !== CACHE).map(x => caches.delete(x)))).then(() => self.clients.claim())));
